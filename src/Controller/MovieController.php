@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class MovieController extends AbstractController
 {
@@ -83,6 +83,17 @@ class MovieController extends AbstractController
         if (!$movie) {
             throw $this->createNotFoundException('Фильм не найден');
         }
+
+        return $this->render('movie/show.html.twig', [
+            'movie' => $movie,
+        ]);
+    }
+
+    #[Route('/movies/random', name: 'movie_random')]
+    public function random(): Response
+    {
+        $movies = $this->getMovies();
+        $movie = $movies[array_rand($movies)];
 
         return $this->render('movie/show.html.twig', [
             'movie' => $movie,
